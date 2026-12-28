@@ -1,0 +1,58 @@
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.tsbuildinfo
+dist/
+frontend/dist/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Database
+*.db
+*.sqlite3
+backend/uploaded_reports/
+*.log
+
+# Chroma
+backend/chroma_store/
+
+# IDE
+.vscode/
+.idea/
+
+# Local project material and generated artefacts
+tmp/
+tmp_*/
+backend/**/__pycache__/
+
+# Local research inputs and generated data
+/literature_pdf/
+/uploaded_reports/
+*.db-*
+*.sqlite*
+*.pdf
+*.pem
+*.key
+
+/research_runs/
+/lab/records/
+/diagnostic_*.json
+/windows_result_*.json
+/windows_result_*.partial
+
+*.npz
+*.npy
+backend/rag_data/
+*.docx
+*.zip
+*.csv
+*.pem
+*.whl

@@ -1,0 +1,48 @@
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./backend:/app
+      # 持久化 SQLite 数据库
+      - mri_data:/data
+      # 持久化 BGE-M3 向量存储
+      - rag_data:/app/rag_data
+      - hf_cache:/root/.cache/huggingface
+      # 上传的报告文件
+      - report_uploads:/app/uploaded_reports
+    environment:
+      - ENV=docker
+      - DATABASE_URL=sqlite:////data/mri_memory.db
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - backend
+    # 开发模式：用 volumes 热更新 (配合 vite dev server)
+    # 生产模式：注释掉 volumes，用 build 的静态文件
+    volumes:
+      - ./frontend/src:/app/src
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+
+volumes:
+  hf_cache:
+  mri_data:
+  rag_data:
+  report_uploads:
